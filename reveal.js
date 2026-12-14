@@ -50,5 +50,6 @@
   // Fairty case study
   reveal(".case-hero", { delay: 150 });
   reveal(".process li, .insights .card, .screens li", { interval: 100 });
-  reveal(".talk-figure, .table-wrap");
+  reveal(".talk-figure, .table-wrap, .wide-figure, .persona");
+  reveal(".metrics li, .hmw li", { interval: 100 });
 })();

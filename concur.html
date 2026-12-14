@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Concur Redesign Case Study | Avnee Jain</title>
+  <meta name="description" content="A double-diamond UX case study on redesigning SAP Concur Mobile so early-career professionals can log expenses in seconds and submit reports that pass review the first time.">
+  <meta name="author" content="Avnee Jain">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Concur Redesign Case Study | Avnee Jain">
+  <meta property="og:description" content="Expensing at 11 PM: research, persona, journey map, and wireflows for a faster expense app.">
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme.js"></script>
+  <script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js" defer></script>
+  <script src="reveal.js" defer></script>
+</head>
+<body id="top" class="case-page">
+  <a href="#main">Skip to main content</a>
+
+  <header>
+    <p class="logo"><a href="index.html"><strong>Avnee Jain</strong></a></p>
+
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#projects" aria-current="page">Projects</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a class="button" href="index.html#contact">Let's talk</a></li>
+        <li>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">
+            <span class="visually-hidden">Dark mode</span>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4.5" fill="currentColor"/>
+              <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>
+            </svg>
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- INTRO -->
+    <section class="case-intro" aria-labelledby="case-heading">
+      <p class="breadcrumb"><a href="index.html#projects">&larr; Back to projects</a></p>
+      <p class="eyebrow">Case study &middot; UX research &amp; redesign lab &middot; Fall 2026</p>
+      <h1 id="case-heading">Expensing at 11 PM: <span>redesigning SAP Concur Mobile.</span></h1>
+      <p class="lead">
+        A double-diamond project on how early-career professionals log daily expenses and submit monthly
+        reports, and how that could take minutes instead of hours.
+      </p>
+
+      <dl class="case-meta">
+        <div>
+          <dt>My role</dt>
+          <dd>Solo: research, synthesis, and design</dd>
+        </div>
+        <div>
+          <dt>Timeline</dt>
+          <dd><time datetime="2026-10">October 2026</time></dd>
+        </div>
+        <div>
+          <dt>Method</dt>
+          <dd>Double diamond: Discover, Define, Develop, Deliver</dd>
+        </div>
+        <div>
+          <dt>Tools</dt>
+          <dd>Review analysis, user interview, Figma</dd>
+        </div>
+      </dl>
+
+      <figure class="wide-figure">
+        <div class="figure-scroll" tabindex="0" role="region" aria-label="Log an expense wireflow, scrollable">
+          <img src="images/concur/wireflow-log.webp" alt="Four redesigned phone screens: a lock-screen prompt that found a Seamless receipt in email, a guided receipt scan, a pre-filled review screen with a suggested category and a policy check, and a confirmation showing 18 of 24 expenses ready" width="1120" height="562">
+        </div>
+        <figcaption>The redesigned "log an expense" flow: about 3 taps instead of about 10.</figcaption>
+      </figure>
+    </section>
+
+    <!-- CONTEXT -->
+    <section aria-labelledby="context-heading">
+      <p class="eyebrow">01 &middot; Context</p>
+      <h2 id="context-heading">Why SAP Concur?</h2>
+      <p class="lead">
+        Concur is the expense tool at many large companies, including most investment banks. Junior bankers use
+        it almost daily: dinner at the office and rides home after late nights are reimbursable, but only if each
+        one is logged correctly and the report passes review.
+      </p>
+      <p>It was a strong redesign candidate for three reasons:</p>
+      <ul class="case-list">
+        <li><strong>It's used constantly.</strong> Some people log expenses several times a week.</li>
+        <li><strong>The stakes are real.</strong> People are waiting on their own money.</li>
+        <li><strong>The frustration is documented.</strong> On G2, the top complaints are complexity, slow performance, long workflows, and receipt management.</li>
+      </ul>
+
+      <h3>Scope: two core interactions</h3>
+      <div class="insights two">
+        <div class="card insight">
+          <h4>A. Log a single expense on the go</h4>
+          <p>Capture a receipt for a late dinner or ride and get it categorized correctly, in under a minute.</p>
+        </div>
+        <div class="card insight">
+          <h4>B. Build and submit the monthly report</h4>
+          <p>Match card charges to receipts, catch errors, and submit for approval. Bonus: fix a returned report without starting over.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section aria-labelledby="process-heading">
+      <p class="eyebrow">02 &middot; My process</p>
+      <h2 id="process-heading">Following the double diamond</h2>
+      <figure class="process-figure">
+        <ol class="process four">
+          <li><strong>Discover</strong> Read public reviews and interviewed a daily Concur user.</li>
+          <li><strong>Define</strong> Wrote a problem statement, built a persona, and mapped the journey.</li>
+          <li><strong>Develop</strong> Designed wireflows for the two core interactions.</li>
+          <li><strong>Deliver</strong> Planned a feedback round and the next iteration.</li>
+        </ol>
+        <figcaption>Two rounds of going wide, then narrowing down: first on the problem, then on the solution.</figcaption>
+      </figure>
+    </section>
+
+    <!-- DISCOVER -->
+    <section aria-labelledby="discover-heading">
+      <p class="eyebrow">03 &middot; Discover</p>
+      <h2 id="discover-heading">What users say publicly</h2>
+      <p class="lead">
+        Before the interview, I read feedback on Capterra, G2, Trustpilot, the SAP Concur Community forum, and Blind.
+        Five themes kept coming up.
+      </p>
+
+      <ol class="themes">
+        <li><strong>Returned reports.</strong> Reports get sent back for small details after people thought they were done.</li>
+        <li><strong>Time cost.</strong> Forum posters describe single reports taking hours.</li>
+        <li><strong>Receipt capture.</strong> Crashes while photographing receipts, blurry photos, and receipts that don't sync.</li>
+        <li><strong>Navigation.</strong> Snapping a receipt is easy; almost everything else is buried.</li>
+        <li><strong>Procrastination.</strong> Because it's painful, people put it off and let expenses pile up.</li>
+      </ol>
+
+      <p><strong>Worth keeping:</strong> the phone camera capture, automatic receipt reading (OCR), and forwarding email receipts into the app.</p>
+
+      <h3>Hypotheses to test</h3>
+      <ul class="case-list">
+        <li><strong>H1:</strong> People delay logging because capturing an expense takes too many steps.</li>
+        <li><strong>H2:</strong> Most returned reports come from errors the app could have flagged first.</li>
+        <li><strong>H3:</strong> People don't learn policy rules, like meal limits, until they break them.</li>
+      </ul>
+    </section>
+
+    <!-- INTERVIEW -->
+    <section aria-labelledby="interview-heading">
+      <p class="eyebrow">04 &middot; User interview</p>
+      <h2 id="interview-heading">Testing the hypotheses</h2>
+      <p class="lead">
+        I interviewed an investment banking analyst in New York who expenses late dinners and rides several times a
+        week, using a 10-question script about logging, reports, and frustrations.
+      </p>
+
+      <ul class="case-list">
+        <li><strong>Habits:</strong> photographs receipts on his phone, builds reports on his laptop, and batches them weekly or at month-end.</li>
+        <li><strong>Pain points:</strong> too many fields per expense, unclear categories and attendee rules, and 20 to 45 minutes per report.</li>
+        <li><strong>Frustration:</strong> 6 to 7 out of 10. His wish: the app fills everything in so he only has to confirm.</li>
+      </ul>
+
+      <div class="table-wrap">
+        <table class="change-table">
+          <caption>How each hypothesis held up against the interview and public reviews</caption>
+          <thead>
+            <tr>
+              <th scope="col">Hypothesis</th>
+              <th scope="col">Result</th>
+              <th scope="col">Evidence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>H1: capture takes too many steps</td>
+              <td><span class="badge yes">Supported</span></td>
+              <td>He batches expenses and named "too many fields" as the main annoyance.</td>
+            </tr>
+            <tr>
+              <td>H2: the app could flag errors first</td>
+              <td><span class="badge partly">Partly</span></td>
+              <td>One of his reports came back for a small missing detail; reviews call this the top frustration.</td>
+            </tr>
+            <tr>
+              <td>H3: rules are learned by breaking them</td>
+              <td><span class="badge partly">Partly</span></td>
+              <td>He wasn't sure which category to pick or when attendees were required.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="callout">
+        <strong>The surprise:</strong> he pays on his personal card, so every delayed report is his own money on hold.
+        That moved a reimbursement tracker up my priority list.
+      </p>
+    </section>
+
+    <!-- DEFINE -->
+    <section aria-labelledby="define-heading">
+      <p class="eyebrow">05 &middot; Define</p>
+      <h2 id="define-heading">The problem</h2>
+      <blockquote class="statement">
+        <p>
+          Early-career professionals who work long hours need a way to log expenses in the moment and submit reports
+          that pass review the first time, because today's process is slow and error-prone, leading them to
+          procrastinate, lose receipts, and wait weeks to be repaid their own money.
+        </p>
+      </blockquote>
+
+      <h3>How might we&hellip;</h3>
+      <ul class="hmw">
+        <li>make logging an expense as fast as taking the photo?</li>
+        <li>catch policy and receipt errors before a report is submitted, not after it's returned?</li>
+        <li>show people exactly what to fix when a report comes back, and where their money is?</li>
+      </ul>
+
+      <h3>How I'd measure success</h3>
+      <ul class="metrics">
+        <li><strong>&lt; 30 sec</strong> to log one expense</li>
+        <li><strong>&lt; 10 min</strong> to submit a monthly report</li>
+        <li><strong>50% fewer</strong> reports returned</li>
+        <li><strong>80%+</strong> of expenses logged within a day</li>
+      </ul>
+    </section>
+
+    <!-- PERSONA + JOURNEY -->
+    <section aria-labelledby="persona-heading">
+      <p class="eyebrow">06 &middot; Persona &amp; journey map</p>
+      <h2 id="persona-heading">Meet Ethan</h2>
+
+      <div class="persona card">
+        <div class="persona-head">
+          <p class="persona-initials" aria-hidden="true">EM</p>
+          <div>
+            <h3>Ethan Moreau</h3>
+            <p>23 &middot; 1st-year investment banking analyst &middot; New York</p>
+          </div>
+        </div>
+        <p class="persona-quote">&ldquo;I'm owed $600 and I still haven't done my report.&rdquo;</p>
+        <p>
+          Ethan works past 10 PM most nights, so he orders dinner to the office and takes a car home. He pays on his
+          own card and fronts a few hundred dollars a month across 20 to 30 receipts. He uses polished apps all day,
+          so Concur feels clunky. He saves receipts "to deal with later," then loses a Sunday matching them up.
+        </p>
+        <div class="persona-cols">
+          <div>
+            <h4>Goals</h4>
+            <ul>
+              <li>Get repaid quickly</li>
+              <li>Spend as little time on admin as possible</li>
+              <li>Never get a report kicked back</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Frustrations</h4>
+            <ul>
+              <li>Too many taps and fields</li>
+              <li>Policy rules he learns by breaking them</li>
+              <li>Vague rejection reasons</li>
+            </ul>
+          </div>
+        </div>
+        <p class="persona-note">A fictional composite persona, built from my interview and public reviews.</p>
+      </div>
+
+      <h3>Journey map: building the monthly report</h3>
+      <p>It's the last Sunday of the month. Ethan has about 25 meals and rides to expense and expects it to take a few minutes.</p>
+      <figure class="wide-figure">
+        <div class="figure-scroll" tabindex="0" role="region" aria-label="Journey map, scrollable">
+          <img src="images/concur/journey-map.webp" alt="Journey map with five phases: Avoid, Gather, Match and fill, Submit, and Returned and fix. Ethan's mood drops while he gathers and matches receipts, rises when he submits, then falls when the report is returned for a missing attendee. Each phase lists an opportunity, such as auto-importing email receipts and a pre-submit check." width="1120" height="374" loading="lazy">
+        </div>
+        <figcaption>His mood bottoms out while matching receipts, and drops again when the report comes back.</figcaption>
+      </figure>
+    </section>
+
+    <!-- DEVELOP -->
+    <section aria-labelledby="develop-heading">
+      <p class="eyebrow">07 &middot; Develop</p>
+      <h2 id="develop-heading">The redesign</h2>
+
+      <h3>A. Log an expense in under 30 seconds</h3>
+      <ul class="case-list">
+        <li><strong>Smart prompt:</strong> a linked inbox spots a new receipt and offers to add it.</li>
+        <li><strong>Guided capture:</strong> checks for blur and edges before saving, so receipts are always readable.</li>
+        <li><strong>Pre-filled review:</strong> fields come from the receipt, the category is suggested, and the policy check shows inline.</li>
+        <li><strong>Lost receipt?</strong> One tap creates the missing-receipt form.</li>
+      </ul>
+      <p>The full flow is shown at the top of this page.</p>
+
+      <h3>B. Submit a report that passes the first time</h3>
+      <figure class="wide-figure">
+        <div class="figure-scroll" tabindex="0" role="region" aria-label="Submit a report wireflow, scrollable">
+          <img src="images/concur/wireflow-submit.webp" alt="Five phone screens: an October report grouped by status, a Ready Check listing three issues in plain language, an inline screen to add attendees, a delivery-style status tracker showing when money will reach the bank, and a returned-report screen that jumps straight to the one item to fix" width="1120" height="430" loading="lazy">
+        </div>
+        <figcaption>The "Ready Check" catches what finance would reject before you hit submit.</figcaption>
+      </figure>
+      <ul class="case-list">
+        <li><strong>Auto-built report:</strong> every receipt from the month is already there, grouped by status.</li>
+        <li><strong>Ready Check:</strong> plain-language issues, each tied to the rule behind it.</li>
+        <li><strong>Status tracker:</strong> a delivery-style timeline answers "where's my money?"</li>
+        <li><strong>Returned report:</strong> jumps to the exact item; everything else stays approved.</li>
+      </ul>
+    </section>
+
+    <!-- REFLECTION -->
+    <section aria-labelledby="next-heading">
+      <p class="eyebrow">08 &middot; Deliver &amp; reflect</p>
+      <h2 id="next-heading">What's next</h2>
+      <ol class="case-list numbered">
+        <li><strong>Get feedback.</strong> Have users walk through logging last night's dinner and note what's confusing.</li>
+        <li><strong>Prototype it.</strong> Build both flows as a clickable Figma prototype.</li>
+        <li><strong>Test trust.</strong> Do people trust auto-categorization, or do they want to check every field?</li>
+        <li><strong>Measure it.</strong> Compare time-on-task against the current app.</li>
+      </ol>
+      <p>
+        <strong>Limitation:</strong> this was built on one interview, approved by my instructor, plus public reviews.
+        The biggest thing I learned is that the expense itself isn't the problem. The waiting is. Designing around
+        "where's my money?" changed which features mattered most.
+      </p>
+
+      <p class="actions">
+        <a class="button" href="index.html#projects">Back to projects</a>
+        <a class="button button-secondary" href="fairty.html">Next case study: Fairty</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p class="footer-brand"><strong>Avnee Jain</strong> AI, tech, and a little adventure.</p>
+    <ul class="footer-links">
+      <li><a href="mailto:jainavne@msu.edu">jainavne@msu.edu</a></li>
+      <li><a href="https://www.linkedin.com/in/avnee-jain" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/avneejain1" rel="noopener">GitHub</a></li>
+    </ul>
+    <p class="copyright"><small>&copy; <time datetime="2026">2026</time> Avnee Jain. All images are my own.</small></p>
+    <p class="back-to-top"><a href="#top">Back to top &uarr;</a></p>
+  </footer>
+</body>
+</html>
