@@ -175,7 +175,7 @@ button[type="submit"]:hover {
 
 /* ---------- Header and nav ---------- */
 header {
-  position: sticky;
+  position: static;
   top: 0;
   z-index: 10;
   display: flow-root;
@@ -185,7 +185,6 @@ header {
 }
 
 .logo {
-  float: left;
   margin: 0.55rem 0 0;
   font-family: var(--font-display);
   font-size: 1.6rem;
@@ -209,7 +208,7 @@ header {
 }
 
 nav {
-  float: right;
+  margin: 0;
 }
 
 nav ul {
@@ -220,7 +219,7 @@ nav ul {
 
 nav li {
   display: inline-block;
-  margin-left: 1.75rem;
+  margin: 0.5rem 1.25rem 0 0;
   vertical-align: middle;
 }
 
@@ -246,7 +245,7 @@ nav .button {
 
 /* ---------- Sections ---------- */
 main > section {
-  padding: var(--space-2xl) var(--gutter);
+  padding: var(--space-xl) var(--gutter);
 }
 
 main > section + section {
@@ -260,8 +259,7 @@ main > section + section {
 }
 
 .hero-text {
-  float: left;
-  width: 60%;
+
 }
 
 #intro h1 {
@@ -286,10 +284,9 @@ main > section + section {
 }
 
 .stamp {
-  float: right;
   width: 20rem;
   height: 20rem;
-  margin: 3rem 3% 0 0;
+  margin: var(--space-lg) auto 0;
   padding: 6.5rem 2rem 0;
   border: 4px dashed var(--color-pink);
   border-radius: 50%;
@@ -336,17 +333,11 @@ main > section + section {
 }
 
 .facts li {
-  float: left;
-  width: calc((100% - 3rem) / 3);
-  margin-right: 1.5rem;
+  margin-bottom: 1rem;
   padding: 1.75rem 2rem;
   border: 2px solid var(--color-border);
   border-radius: var(--radius-large);
   background-color: var(--color-surface);
-}
-
-.facts li:last-child {
-  margin-right: 0;
 }
 
 .facts strong {
@@ -364,8 +355,6 @@ main > section + section {
 }
 
 .experience {
-  float: left;
-  width: 62%;
   margin-top: var(--space-lg);
 }
 
@@ -458,8 +447,6 @@ ul li::marker {
 }
 
 .sidebar {
-  float: right;
-  width: 34%;
   margin-top: var(--space-lg);
 }
 
@@ -537,23 +524,13 @@ dd {
 #projects article {
   position: relative;
   top: 0;
-  float: left;
-  width: calc((100% - 3rem) / 3);
-  margin: var(--space-md) 1.5rem 0 0;
+  margin: var(--space-md) 0 0;
   padding: 1.75rem;
   border: 2px solid transparent;
   border-radius: var(--radius-large);
   background-color: var(--color-surface);
   box-shadow: var(--shadow-card);
   transition: top 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
-
-#projects article:nth-of-type(3n) {
-  margin-right: 0;
-}
-
-#projects article:nth-of-type(3n + 1) {
-  clear: left;
 }
 
 #projects article:hover {
@@ -578,11 +555,6 @@ dd {
 #projects article > ul:not(.tags) {
   padding-left: 1.1rem;
   font-size: 0.95rem;
-}
-
-#projects .feature {
-  width: calc((200% - 1.5rem) / 3);
-  margin-right: 0;
 }
 
 abbr[title] {
@@ -615,8 +587,7 @@ figcaption {
 }
 
 .contact-info {
-  float: left;
-  width: 44%;
+
 }
 
 #contact h2 {
@@ -666,8 +637,7 @@ address a {
 }
 
 form {
-  float: right;
-  width: 48%;
+  margin-top: var(--space-lg);
   padding: 2.25rem 2.5rem;
   border-radius: var(--radius-large);
   background-color: var(--color-surface);
@@ -749,7 +719,6 @@ footer :focus-visible {
 }
 
 .footer-brand {
-  float: left;
   margin: 0;
 }
 
@@ -761,7 +730,6 @@ footer :focus-visible {
 }
 
 .footer-links {
-  float: right;
   margin: 0.6rem 0 0;
   padding: 0;
   list-style: none;
@@ -769,18 +737,16 @@ footer :focus-visible {
 
 .footer-links li {
   display: inline-block;
-  margin-left: 2rem;
+  margin: 0.5rem 1.5rem 0 0;
 }
 
 .copyright {
   clear: both;
-  float: left;
   margin: var(--space-lg) 0 0;
   font-style: italic;
 }
 
 .back-to-top {
-  float: right;
   margin: var(--space-lg) 0 0;
 }
 
@@ -892,65 +858,129 @@ footer {
   transform: rotate(90deg) scale(0.5);
 }
 
-/* ---------- Smaller screens ---------- */
-@media (max-width: 900px) {
-  .hero-text,
-  .experience,
-  .sidebar,
-  .contact-info,
-  form,
-  .facts li,
-  #projects article,
-  #projects .feature {
-    float: none;
-    width: 100%;
-    margin-left: 0;
+/* ---------- Layout breakpoints (mobile-first) ----------
+   The rules above are the phone layout. Each breakpoint below adds
+   columns and spacing as the screen gets wider. */
+
+/* Breakpoint 1 (600px): large phones and small tablets */
+@media (min-width: 600px) {
+  .facts li {
+    float: left;
+    width: calc((100% - 3rem) / 3);
+    margin-right: 1.5rem;
+    margin-bottom: 0;
+  }
+
+  .facts li:last-child {
     margin-right: 0;
   }
 
-  .stamp {
-    float: none;
-    display: block;
-    margin: var(--space-lg) auto 0;
-  }
-
-  form {
-    margin-top: var(--space-lg);
-  }
-
+  /* Three cards share a narrow row here, so they get a little tighter */
   .facts li {
-    margin-bottom: 1rem;
+    padding: 1.25rem;
+  }
+
+  .facts strong {
+    font-size: 1.6rem;
   }
 }
 
-@media (max-width: 700px) {
-  .logo,
+/* Breakpoint 2 (700px): tablets get the sticky one-line header and footer */
+@media (min-width: 700px) {
+  header {
+    position: sticky;
+  }
+
+  .logo {
+    float: left;
+  }
+
   nav {
-    float: none;
+    float: right;
   }
 
   nav li {
-    margin: 0.5rem 1.25rem 0 0;
-  }
-
-  header {
-    position: static;
+    margin: 0 0 0 1.75rem;
   }
 
   main > section {
-    padding-top: var(--space-xl);
-    padding-bottom: var(--space-xl);
+    padding-top: var(--space-2xl);
+    padding-bottom: var(--space-2xl);
   }
 
   .footer-brand,
+  .copyright {
+    float: left;
+  }
+
   .footer-links,
-  .copyright,
   .back-to-top {
-    float: none;
+    float: right;
   }
 
   .footer-links li {
-    margin: 0.5rem 1.5rem 0 0;
+    margin: 0 0 0 2rem;
+  }
+}
+
+/* Breakpoint 3 (900px): desktops get the multi-column layout */
+@media (min-width: 900px) {
+  .facts li {
+    padding: 1.75rem 2rem;
+  }
+
+  .facts strong {
+    font-size: 2.5rem;
+  }
+
+  .hero-text {
+    float: left;
+    width: 60%;
+  }
+
+  .stamp {
+    float: right;
+    margin: 3rem 3% 0 0;
+  }
+
+  .experience {
+    float: left;
+    width: 62%;
+  }
+
+  .sidebar {
+    float: right;
+    width: 34%;
+  }
+
+  #projects article {
+    float: left;
+    width: calc((100% - 3rem) / 3);
+    margin-right: 1.5rem;
+  }
+
+  #projects article:nth-of-type(3n) {
+    margin-right: 0;
+  }
+
+  #projects article:nth-of-type(3n + 1) {
+    clear: left;
+  }
+
+  #projects .feature {
+    width: calc((200% - 1.5rem) / 3);
+    margin-right: 0;
+  }
+
+  .contact-info {
+    float: left;
+    width: 44%;
+  }
+
+  form {
+    float: right;
+    width: 48%;
+    margin-top: 0;
   }
 }
 
@@ -963,5 +993,518 @@ footer {
   *::before,
   *::after {
     transition: none !important;
+  }
+}
+
+/* ---------- Fairty case study (fairty.html) ----------
+   Written mobile-first: the base rules are for phones, and the
+   min-width queries below add columns as the screen gets wider. */
+.case-page main > section {
+  display: flow-root;
+  padding: var(--space-xl) var(--gutter);
+}
+
+.case-page main > section + section {
+  border-top: 2px solid var(--color-border);
+}
+
+.case-intro h1 {
+  max-width: 56rem;
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.5rem, 8vw, 4.25rem);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.case-intro h1 span {
+  display: block;
+  color: var(--color-pink);
+  font-size: 0.55em;
+  line-height: 1.15;
+}
+
+.breadcrumb {
+  margin: 0 0 var(--space-md);
+  font-weight: 600;
+}
+
+.breadcrumb a {
+  text-decoration: none;
+}
+
+.case-meta {
+  display: grid;
+  gap: 1rem;
+  margin: var(--space-lg) 0;
+}
+
+.case-meta div {
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background-color: var(--color-surface);
+}
+
+.case-meta dt {
+  margin: 0 0 0.25rem;
+  color: var(--color-pink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.case-hero img {
+  display: block;
+  margin: 0 auto;
+  border: none;
+  box-shadow: none;
+  filter: drop-shadow(0 14px 28px rgba(43, 20, 36, 0.2));
+}
+
+.case-hero figcaption {
+  text-align: center;
+}
+
+.case-list {
+  max-width: 48rem;
+  padding-left: 1.25rem;
+}
+
+.case-list li {
+  margin-bottom: 0.6rem;
+}
+
+.case-page main > section > p:not(.lead):not(.eyebrow):not(.actions) {
+  max-width: 48rem;
+}
+
+/* Process: a numbered timeline */
+.process {
+  margin: var(--space-md) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.process li {
+  position: relative;
+  margin-bottom: 1rem;
+  padding: 1.25rem 1.25rem 1.25rem 4.25rem;
+  border-radius: var(--radius-large);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  counter-increment: step;
+}
+
+.process li::before {
+  content: counter(step);
+  position: absolute;
+  top: 1.15rem;
+  left: 1.1rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background-color: var(--color-pink);
+  color: var(--color-on-accent);
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 2.25rem;
+  text-align: center;
+}
+
+.process strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+/* Research insights */
+.insights {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: var(--space-lg);
+}
+
+.insights .card {
+  margin: 0;
+  border-top: 5px solid var(--color-pink-bright);
+  box-shadow: var(--shadow-card);
+}
+
+.insights h3 {
+  font-size: 1.3rem;
+}
+
+.insights p {
+  margin: 0;
+}
+
+/* Talk-time bar: about 6 of 9.5 minutes = 63% */
+.talk-figure {
+  max-width: 48rem;
+  margin-top: var(--space-xl);
+}
+
+.talk-bar {
+  display: flex;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.talk-bar span {
+  padding: 0.7rem 1rem;
+  white-space: nowrap;
+}
+
+.talk-me {
+  width: 63%;
+  background-color: var(--color-pink);
+  color: var(--color-on-accent);
+}
+
+.talk-them {
+  width: 37%;
+  background-color: var(--color-highlight);
+  color: #2b1424;
+}
+
+.talk-figure figcaption {
+  font-size: 1rem;
+}
+
+/* Before/after table */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.change-table {
+  width: 100%;
+  max-width: 60rem;
+  border-collapse: collapse;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow-card);
+}
+
+.change-table caption {
+  padding-bottom: 0.75rem;
+  color: var(--color-muted);
+  font-style: italic;
+  text-align: left;
+}
+
+.change-table th,
+.change-table td {
+  padding: 1rem 1.25rem;
+  border-bottom: 2px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.change-table th {
+  color: var(--color-pink);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.change-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Prototype screens */
+.screens {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin: var(--space-lg) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.screens img {
+  display: block;
+  width: 100%;
+  border-width: 5px;
+  border-radius: var(--radius-large);
+}
+
+.screens figcaption {
+  font-style: normal;
+}
+
+/* Fairty card on the home page */
+#projects .case-feature article {
+  float: none;
+  width: 100%;
+  margin: var(--space-md) 0 var(--space-sm);
+  border-color: var(--color-pink-bright);
+}
+
+.case-feature img {
+  display: block;
+  margin-top: var(--space-md);
+  border: none;
+  box-shadow: none;
+  filter: drop-shadow(0 10px 20px rgba(43, 20, 36, 0.18));
+}
+
+.case-feature .button {
+  margin-top: 0.5rem;
+}
+
+/* Breakpoint 1: large phones and small tablets */
+@media (min-width: 600px) {
+  .case-meta,
+  .insights {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Breakpoint 2: tablets */
+@media (min-width: 900px) {
+  .case-page main > section {
+    padding-top: var(--space-2xl);
+    padding-bottom: var(--space-2xl);
+  }
+
+  .process {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .process li {
+    margin: 0;
+  }
+
+  .screens {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  #projects .case-feature article {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: var(--space-lg);
+    align-items: center;
+  }
+
+  .case-feature img {
+    margin-top: 0;
+  }
+}
+
+/* Breakpoint 3: desktops */
+@media (min-width: 1200px) {
+  .case-meta {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .insights {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ---------- Concur case study (concur.html) ---------- */
+.insights h4 {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.themes {
+  max-width: 48rem;
+  padding-left: 1.4rem;
+}
+
+.themes li {
+  margin-bottom: 0.6rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge.yes {
+  background-color: var(--color-highlight);
+  color: #2b1424;
+}
+
+.badge.partly {
+  background-color: var(--color-pink-soft);
+  color: var(--color-ink);
+}
+
+.callout,
+.statement {
+  max-width: 48rem;
+  margin: var(--space-lg) 0;
+  padding: 1.25rem 1.5rem;
+  border-left: 5px solid var(--color-pink);
+  border-radius: var(--radius-small);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.statement p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
+
+.hmw {
+  max-width: 48rem;
+  padding: 0;
+  list-style: none;
+}
+
+.hmw li {
+  margin-bottom: 0.75rem;
+  padding: 0.9rem 1.2rem;
+  border: 2px dashed var(--color-pink-bright);
+  border-radius: var(--radius-large);
+}
+
+.metrics {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.metrics li {
+  padding: 1.25rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background-color: var(--color-surface);
+}
+
+.metrics strong {
+  display: block;
+  color: var(--color-pink);
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  line-height: 1.15;
+}
+
+.persona {
+  max-width: 52rem;
+  margin: var(--space-md) 0 var(--space-xl);
+  box-shadow: var(--shadow-card);
+}
+
+.persona-head {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.persona-head h3,
+.persona-head p {
+  margin: 0;
+}
+
+.persona-initials {
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+  margin: 0;
+  border-radius: 50%;
+  background-color: var(--color-pink);
+  color: var(--color-on-accent);
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 4rem;
+  text-align: center;
+}
+
+.persona-quote {
+  color: var(--color-pink);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+}
+
+.persona-cols {
+  display: grid;
+  gap: 0 var(--space-lg);
+}
+
+.persona-cols h4 {
+  margin: var(--space-sm) 0 0;
+}
+
+.persona-cols ul {
+  padding-left: 1.2rem;
+}
+
+.persona-note {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+/* Wide figures scroll sideways on phones instead of shrinking to unreadable */
+.figure-scroll {
+  overflow-x: auto;
+  border-radius: var(--radius-large);
+}
+
+.figure-scroll img {
+  display: block;
+  min-width: 52rem;
+  border-width: 6px;
+  border-radius: var(--radius-large);
+}
+
+.wide-figure figcaption::before {
+  content: "Swipe to see the whole figure. ";
+}
+
+@media (min-width: 600px) {
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .persona-cols {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .insights.two {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .process.four {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .metrics {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .figure-scroll img {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .wide-figure figcaption::before {
+    content: none;
+  }
+}
+
+@media (min-width: 1200px) {
+  .insights.two {
+    grid-template-columns: repeat(2, 1fr);
   }
 }

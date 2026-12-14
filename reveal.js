@@ -22,21 +22,34 @@
     cleanup: true
   });
 
+  // Only reveal elements that exist on this page (the home page and the case study share this file)
+  function reveal(selector, options) {
+    if (document.querySelector(selector)) {
+      sr.reveal(selector, options);
+    }
+  }
+
   // Hero
-  sr.reveal(".hero-text", { origin: "left" });
-  sr.reveal(".stamp", { delay: 250, scale: 0.8 });
-  sr.reveal(".facts li", { interval: 120 });
+  reveal(".hero-text", { origin: "left" });
+  reveal(".stamp", { delay: 250, scale: 0.8 });
+  reveal(".facts li", { interval: 120 });
 
   // About
-  sr.reveal("#about > .eyebrow, #about > h2, #about > .lead", { interval: 100 });
-  sr.reveal(".experience details", { interval: 100 });
-  sr.reveal(".sidebar .card", { origin: "right", interval: 150 });
+  reveal("#about > .eyebrow, #about > h2, #about > .lead", { interval: 100 });
+  reveal(".experience details", { interval: 100 });
+  reveal(".sidebar .card", { origin: "right", interval: 150 });
 
   // Projects
-  sr.reveal("#projects > .eyebrow, #projects > h2, #projects > .lead", { interval: 100 });
-  sr.reveal("#projects article", { interval: 120 });
+  reveal("#projects > .eyebrow, #projects > h2, #projects > .lead", { interval: 100 });
+  reveal("#projects article", { interval: 120 });
 
   // Contact
-  sr.reveal(".contact-info", { origin: "left" });
-  sr.reveal("#contact form", { origin: "right", delay: 150 });
+  reveal(".contact-info", { origin: "left" });
+  reveal("#contact form", { origin: "right", delay: 150 });
+
+  // Fairty case study
+  reveal(".case-hero", { delay: 150 });
+  reveal(".process li, .insights .card, .screens li", { interval: 100 });
+  reveal(".talk-figure, .table-wrap, .wide-figure, .persona");
+  reveal(".metrics li, .hmw li", { interval: 100 });
 })();

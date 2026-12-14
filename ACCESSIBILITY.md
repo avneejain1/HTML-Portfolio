@@ -1,6 +1,6 @@
 # Accessibility Audit
 
-**Site:** [Avnee Jain | Portfolio](https://fanciful-pastelito-b91d52.netlify.app/)
+**Site:** [Avnee Jain | Portfolio](https://avneejainportfolio.netlify.app/)
 **Audit date:** November 5, 2026
 **Tools:** [PageSpeed Insights](https://pagespeed.web.dev/) (Lighthouse 12), axe-core 4.10, W3C Markup and CSS Validators, and manual keyboard testing in Chrome
 

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fairty Case Study | Avnee Jain</title>
+  <meta name="description" content="How I researched, tested, and built Fairty, a party-planning app that splits the work and the cost of hosting evenly.">
+  <meta name="author" content="Avnee Jain">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Fairty Case Study | Avnee Jain">
+  <meta property="og:description" content="A party-planning app for college hosts, from user interview to live prototype.">
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme.js"></script>
+  <script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js" defer></script>
+  <script src="reveal.js" defer></script>
+</head>
+<body id="top" class="case-page">
+  <a href="#main">Skip to main content</a>
+
+  <header>
+    <p class="logo"><a href="index.html"><strong>Avnee Jain</strong></a></p>
+
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#projects" aria-current="page">Projects</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a class="button" href="index.html#contact">Let's talk</a></li>
+        <li>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">
+            <span class="visually-hidden">Dark mode</span>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4.5" fill="currentColor"/>
+              <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>
+            </svg>
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- INTRO -->
+    <section class="case-intro" aria-labelledby="case-heading">
+      <p class="breadcrumb"><a href="index.html#projects">&larr; Back to projects</a></p>
+      <p class="eyebrow">Case study &middot; Entrepreneurship class &middot; Fall 2026</p>
+      <h1 id="case-heading">Fairty: <span>everyone brings one thing, everyone pays the same.</span></h1>
+      <p class="lead">
+        Fairty is a party-planning app for college hosts. The host lists what the party needs, guests privately
+        pick what they want to bring, and after the party the app splits the cost evenly and tells everyone who
+        owes who.
+      </p>
+
+      <dl class="case-meta">
+        <div>
+          <dt>My role</dt>
+          <dd>Solo: research, interview, prototype, and launch</dd>
+        </div>
+        <div>
+          <dt>Timeline</dt>
+          <dd><time datetime="2026-11">November 2026</time></dd>
+        </div>
+        <div>
+          <dt>Tools</dt>
+          <dd>Wireframes, Otter.ai, HTML/CSS/JavaScript, GitHub, Netlify</dd>
+        </div>
+        <div>
+          <dt>Links</dt>
+          <dd>
+            <a href="https://fairty-app.netlify.app" rel="noopener">Live app</a> &middot;
+            <a href="https://github.com/avneejain1/fairty" rel="noopener">GitHub repo</a>
+          </dd>
+        </div>
+      </dl>
+
+      <figure class="case-hero">
+        <img src="images/fairty/hero.webp" alt="Three Fairty app screens: the Your parties list, the private Your picks screen with items and prices, and the Settle up screen showing an $87 total split six ways" width="840" height="609">
+        <figcaption>The finished prototype: the party list, private picks, and settle up.</figcaption>
+      </figure>
+    </section>
+
+    <!-- PROBLEM -->
+    <section aria-labelledby="problem-heading">
+      <p class="eyebrow">01 &middot; The problem</p>
+      <h2 id="problem-heading">Hosting is fun. Getting paid back isn't.</h2>
+      <p class="lead">
+        When college students throw a party at a shared house or a tailgate, the planning usually happens in a group
+        chat and the money gets sorted out over Venmo. That works for five friends. It falls apart around fifteen.
+      </p>
+      <ul class="case-list">
+        <li>The host ends up buying most of the stuff and chasing people for money afterward.</li>
+        <li>Some people bring a $35 turkey, others bring a $6 bag of rolls, and nobody says anything.</li>
+        <li>Splitting the bill means sending a separate Venmo request to every single guest.</li>
+      </ul>
+      <p>
+        <strong>My question:</strong> could one app handle both halves, who brings what and who pays what, so
+        the host isn't stuck doing all of it?
+      </p>
+    </section>
+
+    <!-- PROCESS -->
+    <section aria-labelledby="process-heading">
+      <p class="eyebrow">02 &middot; My process</p>
+      <h2 id="process-heading">From a wireframe to a live app in one month</h2>
+
+      <figure class="process-figure">
+        <ol class="process">
+          <li><strong>Define</strong> Picked my target user: college students who host groups of 10 to 20 people.</li>
+          <li><strong>Wireframe</strong> Sketched the main flow: make a list, pick items, split the cost.</li>
+          <li><strong>Interview</strong> Walked a classmate through the wireframes and recorded it in Otter.</li>
+          <li><strong>Synthesize</strong> Pulled out pains, tested assumptions, and things I'd do differently.</li>
+          <li><strong>Build</strong> Turned the revised flow into a working phone-style web app.</li>
+          <li><strong>Launch</strong> Published the code on GitHub and deployed it on Netlify.</li>
+        </ol>
+        <figcaption>Six steps, each one shaped by what I learned in the step before it.</figcaption>
+      </figure>
+    </section>
+
+    <!-- RESEARCH -->
+    <section aria-labelledby="research-heading">
+      <p class="eyebrow">03 &middot; User research</p>
+      <h2 id="research-heading">What one interview taught me</h2>
+      <p class="lead">
+        On <time datetime="2026-11-18">November 18</time>, I interviewed Cassidy, a classmate who hosts often. I asked
+        how she plans parties today, then walked her through my wireframes.
+      </p>
+
+      <div class="insights">
+        <div class="card insight">
+          <h3>Money is the real pain</h3>
+          <p>
+            Her strongest story was about sending Venmo requests to about 15 people and ending up paying roughly
+            double what everyone else did. Who brings what mattered much less.
+          </p>
+        </div>
+        <div class="card insight">
+          <h3>The competitor is the group chat</h3>
+          <p>
+            She hasn't used a planning app in years. Everything happens in the group chat plus Venmo, so Fairty has
+            to fit into that habit instead of replacing it.
+          </p>
+        </div>
+        <div class="card insight">
+          <h3>Fair isn't the same as paid</h3>
+          <p>
+            Splitting the cost evenly doesn't help if friends never pay. Reminders and paying up front are worth
+            testing.
+          </p>
+        </div>
+        <div class="card insight">
+          <h3>Big groups need it most</h3>
+          <p>
+            For a small hangout, the group chat is fine. The pain starts around 15 people, so big hosts like
+            college houses and tailgates are the best early users.
+          </p>
+        </div>
+      </div>
+
+      <figure class="talk-figure">
+        <div class="talk-bar" role="img" aria-label="Of the nine and a half minute interview, I talked for about six minutes and Cassidy for about three and a half.">
+          <span class="talk-me">Me &middot; ~6 min</span><span class="talk-them">Cassidy &middot; ~3.5 min</span>
+        </div>
+        <figcaption>
+          <strong>My biggest mistake:</strong> I talked more than she did. Most of the walkthrough was me explaining
+          each screen, so I got her reaction to my explanation, not to the app.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- CHANGES -->
+    <section aria-labelledby="changes-heading">
+      <p class="eyebrow">04 &middot; Design decisions</p>
+      <h2 id="changes-heading">What I changed because of the interview</h2>
+
+      <div class="table-wrap">
+        <table class="change-table">
+          <caption>Each interview finding and the change it led to in the app</caption>
+          <thead>
+            <tr>
+              <th scope="col">What I heard</th>
+              <th scope="col">What I changed</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Everything already happens in the group chat.</td>
+              <td>Guests join from one link or code dropped in the chat. No download or account needed.</td>
+            </tr>
+            <tr>
+              <td>Sending 15 separate Venmo requests is the worst part.</td>
+              <td>Venmo pay and request buttons are built right into the settle-up screen.</td>
+            </tr>
+            <tr>
+              <td>Friends are stingy about paying back.</td>
+              <td>Automatic payment reminders, plus a "Remind everyone" button for the host.</td>
+            </tr>
+            <tr>
+              <td>Money matters more than the item list.</td>
+              <td>Settle up became the end goal of every party, with the fewest possible payments.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PROTOTYPE -->
+    <section aria-labelledby="prototype-heading">
+      <p class="eyebrow">05 &middot; The prototype</p>
+      <h2 id="prototype-heading">How Fairty works</h2>
+      <p class="lead">
+        I built Fairty as a phone-style web app with separate screens and a bottom tab bar, so it feels like a real
+        app but opens straight from a link.
+      </p>
+
+      <ol class="screens">
+        <li>
+          <figure>
+            <img src="images/fairty/party.webp" alt="Hosting screen for an MSU tailgate showing a progress bar and which guests have picked their items" width="340" height="736" loading="lazy">
+            <figcaption><strong>1. Plan.</strong> The host starts from a template and shares one invite link.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="images/fairty/pick.webp" alt="Your picks screen listing cake, balloons, pizza, drinks, a group gift, and candles with estimated prices" width="340" height="736" loading="lazy">
+            <figcaption><strong>2. Pick.</strong> Guests privately choose their top 3, or tap "I'm easy."</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="images/fairty/mypart.webp" alt="Your part screen assigning mac and cheese, with buttons to accept it, log what was spent, or request a swap" width="340" height="736" loading="lazy">
+            <figcaption><strong>3. Bring.</strong> Everyone gets an even share of the list and can swap if needed.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="images/fairty/settle.webp" alt="Settle up screen showing what each guest spent against the fair share and the payments needed to even it out" width="340" height="736" loading="lazy">
+            <figcaption><strong>4. Settle.</strong> Fairty works out the fewest payments so everyone pays the same.</figcaption>
+          </figure>
+        </li>
+      </ol>
+
+      <h3>Two parts I'm proud of</h3>
+      <ul class="case-list">
+        <li><strong>Fair assignment:</strong> items are handed out round-robin, and the order rotates so the same person doesn't always get first pick.</li>
+        <li><strong>Fewest payments:</strong> instead of everyone paying the host, the app matches people who owe with people who are owed, so a 6-person party settles in a handful of payments.</li>
+      </ul>
+    </section>
+
+    <!-- NEXT -->
+    <section aria-labelledby="next-heading">
+      <p class="eyebrow">06 &middot; Reflection</p>
+      <h2 id="next-heading">What I'd do differently next time</h2>
+      <ol class="case-list numbered">
+        <li><strong>Let users drive.</strong> Have the person click through the prototype and think out loud while I stay quiet.</li>
+        <li><strong>Follow the stories.</strong> I should have asked Cassidy what happened when she paid double and whether she said anything.</li>
+        <li><strong>Ask the hard questions.</strong> Would guests download an app, or only use a link? Would they pay before the party?</li>
+        <li><strong>Cut features.</strong> Nudges, swaps, and receipt photos were never tested. I'd focus on the core loop first: list, pick, split, pay.</li>
+      </ol>
+      <p>
+        The biggest thing I learned is that the feature I thought was the product, deciding who brings what, was
+        really just the setup. The part people actually care about is getting paid back.
+      </p>
+
+
+      <p class="actions">
+        <a class="button" href="https://fairty-app.netlify.app" rel="noopener">Try the live app</a>
+        <a class="button button-secondary" href="concur.html">Next case study: Concur</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p class="footer-brand"><strong>Avnee Jain</strong> AI, tech, and a little adventure.</p>
+    <ul class="footer-links">
+      <li><a href="mailto:jainavne@msu.edu">jainavne@msu.edu</a></li>
+      <li><a href="https://www.linkedin.com/in/avnee-jain" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/avneejain1" rel="noopener">GitHub</a></li>
+    </ul>
+    <p class="copyright"><small>&copy; <time datetime="2026">2026</time> Avnee Jain. All images are my own.</small></p>
+    <p class="back-to-top"><a href="#top">Back to top &uarr;</a></p>
+  </footer>
+</body>
+</html>
