@@ -965,3 +965,315 @@ footer {
     transition: none !important;
   }
 }
+
+/* ---------- Fairty case study (fairty.html) ----------
+   Written mobile-first: the base rules are for phones, and the
+   min-width queries below add columns as the screen gets wider. */
+.case-page main > section {
+  display: flow-root;
+  padding: var(--space-xl) var(--gutter);
+}
+
+.case-page main > section + section {
+  border-top: 2px solid var(--color-border);
+}
+
+.case-intro h1 {
+  max-width: 56rem;
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.5rem, 8vw, 4.25rem);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.case-intro h1 span {
+  display: block;
+  color: var(--color-pink);
+  font-size: 0.55em;
+  line-height: 1.15;
+}
+
+.breadcrumb {
+  margin: 0 0 var(--space-md);
+  font-weight: 600;
+}
+
+.breadcrumb a {
+  text-decoration: none;
+}
+
+.case-meta {
+  display: grid;
+  gap: 1rem;
+  margin: var(--space-lg) 0;
+}
+
+.case-meta div {
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background-color: var(--color-surface);
+}
+
+.case-meta dt {
+  margin: 0 0 0.25rem;
+  color: var(--color-pink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.case-hero img {
+  display: block;
+  margin: 0 auto;
+  border: none;
+  box-shadow: none;
+  filter: drop-shadow(0 14px 28px rgba(43, 20, 36, 0.2));
+}
+
+.case-hero figcaption {
+  text-align: center;
+}
+
+.case-list {
+  max-width: 48rem;
+  padding-left: 1.25rem;
+}
+
+.case-list li {
+  margin-bottom: 0.6rem;
+}
+
+.case-page main > section > p:not(.lead):not(.eyebrow):not(.actions) {
+  max-width: 48rem;
+}
+
+/* Process: a numbered timeline */
+.process {
+  margin: var(--space-md) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.process li {
+  position: relative;
+  margin-bottom: 1rem;
+  padding: 1.25rem 1.25rem 1.25rem 4.25rem;
+  border-radius: var(--radius-large);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  counter-increment: step;
+}
+
+.process li::before {
+  content: counter(step);
+  position: absolute;
+  top: 1.15rem;
+  left: 1.1rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background-color: var(--color-pink);
+  color: var(--color-on-accent);
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 2.25rem;
+  text-align: center;
+}
+
+.process strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+/* Research insights */
+.insights {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: var(--space-lg);
+}
+
+.insights .card {
+  margin: 0;
+  border-top: 5px solid var(--color-pink-bright);
+  box-shadow: var(--shadow-card);
+}
+
+.insights h3 {
+  font-size: 1.3rem;
+}
+
+.insights p {
+  margin: 0;
+}
+
+/* Talk-time bar: about 6 of 9.5 minutes = 63% */
+.talk-figure {
+  max-width: 48rem;
+  margin-top: var(--space-xl);
+}
+
+.talk-bar {
+  display: flex;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.talk-bar span {
+  padding: 0.7rem 1rem;
+  white-space: nowrap;
+}
+
+.talk-me {
+  width: 63%;
+  background-color: var(--color-pink);
+  color: var(--color-on-accent);
+}
+
+.talk-them {
+  width: 37%;
+  background-color: var(--color-highlight);
+  color: #2b1424;
+}
+
+.talk-figure figcaption {
+  font-size: 1rem;
+}
+
+/* Before/after table */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.change-table {
+  width: 100%;
+  max-width: 60rem;
+  border-collapse: collapse;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow-card);
+}
+
+.change-table caption {
+  padding-bottom: 0.75rem;
+  color: var(--color-muted);
+  font-style: italic;
+  text-align: left;
+}
+
+.change-table th,
+.change-table td {
+  padding: 1rem 1.25rem;
+  border-bottom: 2px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.change-table th {
+  color: var(--color-pink);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.change-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Prototype screens */
+.screens {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin: var(--space-lg) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.screens img {
+  display: block;
+  width: 100%;
+  border-width: 5px;
+  border-radius: var(--radius-large);
+}
+
+.screens figcaption {
+  font-style: normal;
+}
+
+/* Fairty card on the home page */
+#projects .case-feature article {
+  float: none;
+  width: 100%;
+  margin: var(--space-md) 0 var(--space-sm);
+  border-color: var(--color-pink-bright);
+}
+
+.case-feature img {
+  display: block;
+  margin-top: var(--space-md);
+  border: none;
+  box-shadow: none;
+  filter: drop-shadow(0 10px 20px rgba(43, 20, 36, 0.18));
+}
+
+.case-feature .button {
+  margin-top: 0.5rem;
+}
+
+/* Breakpoint 1: large phones and small tablets */
+@media (min-width: 600px) {
+  .case-meta,
+  .insights {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Breakpoint 2: tablets */
+@media (min-width: 900px) {
+  .case-page main > section {
+    padding-top: var(--space-2xl);
+    padding-bottom: var(--space-2xl);
+  }
+
+  .process {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .process li {
+    margin: 0;
+  }
+
+  .screens {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  #projects .case-feature article {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: var(--space-lg);
+    align-items: center;
+  }
+
+  .case-feature img {
+    margin-top: 0;
+  }
+}
+
+/* Breakpoint 3: desktops */
+@media (min-width: 1200px) {
+  .case-meta {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .insights {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

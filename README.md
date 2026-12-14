@@ -20,3 +20,8 @@ Personal portfolio for Avnee Jain, an Information Science senior at Michigan Sta
 - The two features don't conflict: project cards lift on hover with `top` instead of `transform`, so ScrollReveal's transforms never cancel the hover effect.
 
 Validated with the W3C Markup and CSS validators.
+
+## AI use
+I used Claude (Anthropic) as a coding assistant while building this site. It helped me write and debug the HTML, CSS, and JavaScript, fix Netlify deployment problems, and run accessibility and W3C validation checks. It also helped draft some page text from my resume and the details I gave it, and helped write the Fairty case study from my interview and project work. I chose the content, design direction, colors, and projects, reviewed everything, and edited the wording myself. All images are my own.
+
+Anthropic. (2026). *Claude* [Large language model]. https://claude.ai
