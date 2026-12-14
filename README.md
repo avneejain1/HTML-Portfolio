@@ -1,6 +1,6 @@
 # Avnee Jain | Portfolio
 
-Personal portfolio for Avnee Jain, an Information Science senior at Michigan State University (Business minor, Class of 2027).
+Personal portfolio for Avnee Jain, an Information Science senior at Michigan State University 
 
 ## Sections
 - **Home:** intro, quick facts, and links to projects and contact
@@ -20,3 +20,6 @@ Personal portfolio for Avnee Jain, an Information Science senior at Michigan Sta
 - The two features don't conflict: project cards lift on hover with `top` instead of `transform`, so ScrollReveal's transforms never cancel the hover effect.
 
 Validated with the W3C Markup and CSS validators.
+
+## AI use
+I used Claude as a coding assistant while building this site. It helped me write and debug the HTML, CSS, and JavaScript, fix Netlify deployment problems, and run accessibility and W3C validation checks. It also helped draft some page text from my resume and the details I gave it. I chose the content, design direction, colors, and projects. All images are my own.
