@@ -17,3 +17,4 @@ Personal portfolio belonging to Avnee Jain, an Information Science senior attend
 - Verified using the W3C Markup and CSS validators.
 ## Use of AI
 I employed Claude as a programming assistant while developing this website. It assisted me with writing and debugging HTML, CSS, and JavaScript, resolving Netlify deployment issues, and performing accessibility and W3C validation checks. It also helped compose some webpage text using my resume and the details I provided. I selected the content, design approach, colors, and projects. Every image belongs to me.
+Anthropic. (2026). *Claude* [Large language model]. https://claude.ai
